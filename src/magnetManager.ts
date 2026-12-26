@@ -488,7 +488,11 @@ export class MagnetManager {
 		element.addEventListener("pointerdown", dragMouseDown);
 		element.onpointermove = () => { MagnetManager.currentMagnet = element; }
 
-		TouchScreen.addTouchEvents(element);
+		// The touch-to-mouse adapter cancels the native click needed by dice and coins.
+		if (element.onclick)
+			element.style.touchAction = "none";
+		else
+			TouchScreen.addTouchEvents(element);
 
 		let otherElementsToMove = [];
 		let canvasCursorStore = undefined;
